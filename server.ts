@@ -10,7 +10,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const isProd = process.env.NODE_ENV === "production";
+const isProd =
+  process.env.NODE_ENV === "production" || process.env.npm_lifecycle_event === "start";
 
 // Dedicated module-scope v1beta client required for Live API (BidiGenerateContent) and /voices.
 const liveAi = new GoogleGenAI({
@@ -112,6 +113,7 @@ function buildGlossaryInstruction(glossary?: GlossaryEntryPayload[]): string | u
 
 async function startServer() {
   const app = express();
+  app.set("trust proxy", 1);
   app.use(express.json({ limit: "1mb" }));
 
   // Preset voices endpoint backed by liveAi.voices.list (v1beta)
@@ -426,6 +428,17 @@ async function startServer() {
   httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`Parley server listening on http://0.0.0.0:${PORT}`);
   });
+
+  const shutdown = () => {
+    for (const client of wss.clients) {
+      client.close(1001, "Server shutting down");
+    }
+    httpServer.close(() => {
+      process.exit(0);
+    });
+  };
+  process.on("SIGTERM", shutdown);
+  process.on("SIGINT", shutdown);
 }
 
 startServer().catch((err) => {

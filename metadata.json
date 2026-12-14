@@ -1,0 +1,6 @@
+{
+  "name": "Parley",
+  "description": "Real-time speech-to-speech live translation studio across 70+ languages.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

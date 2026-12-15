@@ -4,6 +4,7 @@ import { InterpreterStage } from "./components/InterpreterStage";
 import { TranscriptsView } from "./components/TranscriptsView";
 import { GlossaryView } from "./components/GlossaryView";
 import { LanguagesView } from "./components/LanguagesView";
+import { BrandLogo } from "./components/BrandLogo";
 import { useLiveTranslator } from "./hooks/useLiveTranslator";
 import { GlossaryTerm, SavedSession, VoiceOption, WorkspaceView } from "./types";
 
@@ -233,9 +234,10 @@ export default function App() {
         <button
           type="button"
           onClick={() => setView("interpreter")}
-          className="font-display text-lg font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Parley
+          <BrandLogo size="sm" />
+          <span>Parley</span>
         </button>
 
         {/* Zone 2: Clean Single-Line Text Navigation */}

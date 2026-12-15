@@ -18,6 +18,7 @@ import {
 import { SUPPORTED_LANGUAGES, getLanguageByCode } from "../data/languages";
 import { GlossaryTerm, SessionStatus, TranscriptSegment, VoiceOption } from "../types";
 import { AudioMeterBar } from "./AudioMeterBar";
+import { BrandLogo } from "./BrandLogo";
 
 interface InterpreterStageProps {
   status: SessionStatus;
@@ -480,6 +481,7 @@ export function InterpreterStage({
         <div className="flex-1 overflow-y-auto min-h-0">
           {!hasTranscript && !isLive && !isConnecting ? (
             <div className="h-full flex flex-col items-center justify-center px-6 py-16 text-center max-w-2xl mx-auto">
+              <BrandLogo size="lg" className="mb-6 shadow-xs" />
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#111827] tracking-tight text-balance">
                 Real-time speech translation, ready when you speak
               </h2>
